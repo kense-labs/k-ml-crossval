@@ -1,7 +1,7 @@
 namespace ml_crossval;
 
 import std;
-import .internal.core;
+import .internal.ml_crossval_core;
 
 struct FoldSplit {
     ok:          bool     = false,
@@ -24,7 +24,7 @@ fn split_folds(n: i64, k: i64, fold: i64) -> FoldSplit {
     }
     var vs: i64 = 0;
     var ve: i64 = 0;
-    core::fold_bounds(n, k, fold, vs, ve);
+    ml_crossval_core::fold_bounds(n, k, fold, vs, ve);
     var out = FoldSplit {
         ok:          true,
         rc:          0,

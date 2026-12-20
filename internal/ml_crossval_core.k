@@ -1,4 +1,4 @@
-namespace core;
+namespace ml_crossval_core;
 
 import std;
 
