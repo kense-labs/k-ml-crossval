@@ -1,6 +1,6 @@
 # k-ml-crossval
 
-K1697 · 交叉验证 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1697 · 交叉验证 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 K 折交叉验证严格互斥划分器，保证每折训练集与验证集零重叠且全量覆盖样本集。
 
@@ -11,7 +11,7 @@ K 折交叉验证严格互斥划分器，保证每折训练集与验证集零重
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import ml_crossval;`：
 
 ```sh
-k add kense-labs/k-ml-crossval --version "^0.1.0"
+k add kense-labs/k-ml-crossval --version "^0.1.1"
 k lock
 k audit
 ```
