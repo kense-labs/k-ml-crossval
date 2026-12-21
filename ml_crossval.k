@@ -13,12 +13,12 @@ struct FoldSplit {
     is_val:      bool[64] = [false; 64],
 }
 
-fn crossval_diagnostic(rc: i64) -> const u8[:] {
+inline fn crossval_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "invalid n, k (2..n), or fold index (0..k-1)";
 }
 
-fn split_folds(n: i64, k: i64, fold: i64) -> FoldSplit {
+inline fn split_folds(n: i64, k: i64, fold: i64) -> FoldSplit {
     if k < 2 || n < k || n > 64 || fold < 0 || fold >= k {
         return FoldSplit { ok: false, rc: 1, .. };
     }
@@ -34,6 +34,6 @@ fn split_folds(n: i64, k: i64, fold: i64) -> FoldSplit {
         val_end:     ve,
         ..
     };
-    for i in vs..ve { out.is_val[i] = true; }
+    for i in vs..ve { out.is_val[i & 63] = true; }
     return out;
 }
